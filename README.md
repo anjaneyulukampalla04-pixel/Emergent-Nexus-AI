@@ -2,7 +2,11 @@
 
 Aether Intelligence is a multi-agent AI platform that turns a user's goal into a planned workflow, specialist-agent work, and reviewable deliverables. The application brings software development, research, business intelligence, process automation, security review, and HR evaluation tools into one workspace.
 
-## What it does
+## Project Focus & Philosophy
+
+Aether Intelligence focuses on coordinating specialized AI agents to turn a clearly stated goal into organized work and reviewable outputs. Its design emphasizes visible plans, role-specific steps, context handoffs, saved execution records, and human review where an action has consequences. Generated code and analysis are presented as artifacts to inspect and verify, so people can understand what the system did before relying on the result.
+
+## Key Features
 
 - Breaks a goal into ordered agent steps and passes useful context between agents.
 - Shows workflow progress, agent outputs, execution traces, and approval steps.
@@ -34,7 +38,9 @@ flowchart LR
 
 The local Docker Compose setup starts the browser UI, API, and isolated project-validation services. Generated artifacts and local application data use Compose-managed volumes.
 
-## How a workflow runs
+## How Does the Workflow Architecture Work?
+
+### Multi-Agent Execution Sequence
 
 ```mermaid
 sequenceDiagram
