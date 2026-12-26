@@ -1,42 +1,83 @@
 # Aether Intelligence
 
-Aether Intelligence is a multi-agent AI platform that turns a user's goal into a planned workflow and reviewable deliverables. It includes specialized agents for software development, business intelligence, research, AgentOps, security, and HR tasks.
+Aether Intelligence is a multi-agent AI platform that turns a user's goal into a planned workflow, specialist-agent work, and reviewable deliverables. The application brings software development, research, business intelligence, process automation, security review, and HR evaluation tools into one workspace.
 
-## Platform Features
+## What it does
 
-- Natural-language task submission and orchestration into ordered specialist-agent steps.
-- Agent-to-agent context handoff, execution traces, and human approval gates for consequential actions.
-- Software, business, and research workflows with downloadable deliverables such as source archives, reports, PDFs, Markdown, and JSON.
-- Knowledge Hub document ingestion and semantic retrieval for grounding agent responses in workspace material.
-- Business data analysis for uploaded CSV, Excel, and JSON datasets, with generated reports and downloadable artifacts.
-- Approval-gated process automation with in-app notifications and HTTPS webhooks.
-- Static code and dependency risk scans, plus human-reviewed recruitment and HR evaluation workflows.
-- Workspace-aware accounts and roles, Google sign-in, encrypted application secrets, governance settings, and audit history.
-- Isolated generated-project validation for supported Python, JavaScript/TypeScript, Node, Go, Java, and C# project layouts.
-- Docker-based local and production configurations, Kubernetes manifests, and Google Cloud infrastructure definitions.
+- Breaks a goal into ordered agent steps and passes useful context between agents.
+- Shows workflow progress, agent outputs, execution traces, and approval steps.
+- Packages software projects and business/research work as downloadable files, including ZIP, PDF, Markdown, JSON, and spreadsheet artifacts.
+- Ingests workspace documents into the Knowledge Hub for semantic retrieval and grounded answers.
+- Analyzes CSV, Excel, and JSON datasets and creates reports and downloadable outputs.
+- Runs approval-gated notifications and HTTPS webhooks.
+- Scans authorized source code and dependencies for security risks.
+- Evaluates resumes against role requirements while leaving hiring decisions to a person.
+- Supports workspaces and roles, Google sign-in, governance controls, audit history, and encrypted integration credentials.
+- Offers a workspace-scoped HubSpot connector for explicitly submitted contact creation.
+- Validates supported generated project layouts with isolated Python, Vite/TypeScript, Node, Go, Java, and C#/.NET runners.
 
-## Quick Start
+## Architecture
 
-### 1. Configure the backend
-
-```bash
-cp backend/.env.example backend/.env
+```mermaid
+flowchart LR
+    U[User in React dashboard] -->|HTTPS / JSON| API[FastAPI application]
+    API --> ORCH[Orchestrator and specialist agents]
+    ORCH --> LLM[Configured LLM provider]
+    API --> DB[(Application database)]
+    API --> KB[(Knowledge store)]
+    ORCH --> PKG[Deliverables packager]
+    PKG --> ART[Downloadable artifacts]
+    API --> Q[Workflow and validation queues]
+    Q --> WORK[Workers and isolated validators]
+    API --> CRM[Optional HubSpot connector]
 ```
 
-Set an LLM provider key in `backend/.env` to run AI tasks. Keep credentials out of source control.
+The local Docker Compose setup starts the browser UI, API, and isolated project-validation services. Generated artifacts and local application data use Compose-managed volumes.
 
-### 2. Start the backend
+## Quick start with Docker
+
+### Requirements
+
+- Docker Desktop with Docker Compose available.
+- An API key for the LLM provider you intend to use.
+
+### Start the application
+
+1. Create the local backend environment file:
+
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
+
+   On Windows Command Prompt, use `copy backend\.env.example backend\.env`.
+
+2. Add your LLM provider key to `backend/.env`. Keep this file private; it is excluded from Git.
+
+3. From the repository root, start the services:
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+4. Open the application and API documentation:
+
+   - Dashboard: [http://localhost:5173](http://localhost:5173)
+   - API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+Check service status with `docker compose ps`, view logs with `docker compose logs -f`, and stop services with `docker compose down`.
+
+### Run without Docker
+
+Backend:
 
 ```bash
 cd backend
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 alembic upgrade head
 uvicorn app.main:app --reload --port 8000
 ```
 
-The API documentation is available at `http://localhost:8000/docs`.
-
-### 3. Start the frontend
+In a second terminal, start the frontend:
 
 ```bash
 cd frontend
@@ -44,55 +85,56 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open [http://localhost:5173](http://localhost:5173). Configure `backend/.env` before starting the API.
 
-### 4. Start with Docker Compose
+## Main areas
 
-Create `backend/.env` from the example, configure the required provider and database values, then run:
+| Area | Route | Purpose |
+|---|---|---|
+| Dashboard | `/` | Recent work and shortcuts |
+| Orchestration | `/orchestration` | Submit a goal, review the plan, follow agent execution |
+| Deliverables Center | `/deliverables` | Preview and download outputs and validation reports |
+| Knowledge Hub | `/knowledge` | Ingest workspace documents and query retrieved knowledge |
+| AgentOps | `/agentops` | Inspect workflow traces and execution details |
+| Marketplace | `/marketplace` | Browse specialist-agent templates |
+| Enterprise Admin | `/enterprise` | Manage workspaces, roles, governance, providers, and audit history |
+| Domain Suite | `/domains` | Use BI, process automation, security, HR, and the HubSpot contact tool |
 
-```bash
-docker compose up --build
-```
+## Verified demo
 
-For the PostgreSQL, Redis, Prometheus, and Grafana stack, configure the production environment values described in `docker-compose.prod.yml`, then run:
+The corrected Amazon-like shopping MVP is available as a [demo source archive](docs/Amazon-like-shopping-demo-verified.zip). Its buyer/seller flow and verification results are documented in [the generated app validation report](docs/generated-amazon-mvp-validation.md). The archive is a demo application produced through Aether; it does not connect to Amazon or process real payments or shipping.
 
-```bash
-docker compose -f docker-compose.prod.yml up --build -d
-```
+Repeatable offline demonstrations of business planning, research/Knowledge Hub, BI, automation, security scanning, and HR review are described in [the product-area demo guide](docs/product-area-demo-guide.md). These use fictional inputs and synthetic provider/search responses.
 
-## Main UI Areas
+## Tests and builds
 
-- **Dashboard** (`/`) — Overview, tasks, and recent workflows.
-- **Orchestration** (`/orchestration`) — Submit goals, inspect the agent plan and execution, and review approval steps.
-- **Deliverables Center** (`/deliverables`) — Browse, preview, and download generated artifacts and validation reports.
-- **Knowledge Hub** (`/knowledge`) — Add documents and query workspace knowledge.
-- **AgentOps** (`/agentops`) — Inspect workflow traces and execution details.
-- **Agent Marketplace** (`/marketplace`) — Browse available specialist-agent templates.
-- **Enterprise Admin** (`/enterprise`) — Manage workspaces, team roles, governance settings, providers, and audit history.
-- **Domain Suite** (`/domains`) — Use business intelligence, automation, security scanning, and HR tools.
-
-## Verification Commands
-
-### Backend
+Backend tests:
 
 ```bash
 cd backend
-python -m pytest
+python -m pytest -q
 ```
 
-### Frontend production build
+Frontend TypeScript check and production build:
 
 ```bash
 cd frontend
 npm run build
 ```
 
-## Further Documentation
+The HubSpot integration tests mock provider requests and cover workspace authorization, one-use OAuth state, encrypted token storage, contact field allowlisting, and disconnect behavior. They do not contact a live HubSpot account.
 
-- Architecture diagrams: [docs/architecture.md](docs/architecture.md)
-- Generated project validation: [docs/validation-runner-v1.md](docs/validation-runner-v1.md)
-- LLM provider failover: [docs/llm-failover-architecture.md](docs/llm-failover-architecture.md)
-- Custom agent workflow: [docs/custom-agents.md](docs/custom-agents.md)
-- User and operations manual: [docs/user-manual.md](docs/user-manual.md)
-- Risks and mitigations: [docs/risks-and-mitigations.md](docs/risks-and-mitigations.md)
-- Infrastructure definitions: `infra/k8s/`, `infra/terraform/`, and `infra/gcp/`
+## Documentation
+
+- [Architecture details](docs/architecture.md)
+- [User manual](docs/user-manual.md)
+- [Generated project validation](docs/validation-runner-v1.md)
+- [Amazon-like app verification](docs/generated-amazon-mvp-validation.md)
+- [Offline product-area demos](docs/product-area-demo-guide.md)
+- [HubSpot connector setup](docs/integrations/hubspot.md)
+- [Custom agent workflows](docs/custom-agents.md)
+- [Risks and mitigations](docs/risks-and-mitigations.md)
+
+## Contributing
+
+Bug reports and pull requests are welcome. Please include a clear reproduction or use case, avoid sharing credentials or real personal data, and run the relevant backend tests or frontend build before opening a pull request.
