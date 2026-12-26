@@ -4,7 +4,21 @@ Aether Intelligence is a multi-agent AI platform that turns a user's goal into a
 
 ## Project Focus & Philosophy
 
-Aether Intelligence focuses on coordinating specialized AI agents to turn a clearly stated goal into organized work and reviewable outputs. Its design emphasizes visible plans, role-specific steps, context handoffs, saved execution records, and human review where an action has consequences. Generated code and analysis are presented as artifacts to inspect and verify, so people can understand what the system did before relying on the result.
+Aether Intelligence is built to help people move from an idea or business request to organized work that they can inspect. Instead of asking one general AI assistant to do everything in a single response, Aether uses an orchestrator to plan a goal as a sequence of specialist-agent tasks. For a software request, for example, the work can be divided into architecture and data design, API development, frontend development, and testing. Each agent receives the relevant task and, when configured, useful output from earlier steps.
+
+The platform combines agent orchestration with persistent workflow records, workspace-aware access, a Knowledge Hub for supplied information, downloadable artifacts, and isolated checks for supported generated projects. Plans, progress, outputs, and validation results are visible in the interface. Human approval is used for workflows or external actions that need review. This makes the process easier to follow and gives a team evidence to review instead of asking them to trust an unexplained answer.
+
+The project focuses on making AI-assisted work practical for real teams:
+
+- **Software teams** can use Aether to organize a feature request into specialist work, receive a source archive and documentation, and run supported checks on the generated project before a developer reviews it.
+- **Business and research teams** can provide documents or datasets, ask agents to analyze that material, and receive reports and structured files that can be reviewed and shared.
+- **Operations and security teams** can inspect workflow traces, scan authorized source code, and route notifications or approved HTTPS webhook actions through recorded workflows.
+- **People teams** can compare a resume with stated role requirements while keeping the hiring decision with a human reviewer.
+- **Organizations** can separate work by workspace, assign reader/editor/admin roles, and use audit history and governance settings to make team activity more visible.
+
+Aether is designed as a platform that can be extended: a specialist role can be added to the agent roster when a task needs different expertise, while provider and integration settings allow connected services to be configured for a workspace. The current HubSpot connector, for example, lets a user explicitly create a contact after an authorized workspace connection. Other company systems require their own connector and approved credentials.
+
+The guiding principles are clear plans, focused specialist responsibilities, useful context handoffs, reviewable outputs, bounded automated actions, and human ownership of consequential decisions. Aether helps teams coordinate and check AI-assisted work; its generated code, analysis, and recommendations still need appropriate technical or subject-matter review before being used in real operations.
 
 ## Key Features
 
