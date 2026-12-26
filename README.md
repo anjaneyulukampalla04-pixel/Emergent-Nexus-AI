@@ -34,6 +34,49 @@ flowchart LR
 
 The local Docker Compose setup starts the browser UI, API, and isolated project-validation services. Generated artifacts and local application data use Compose-managed volumes.
 
+## How a workflow runs
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as React dashboard
+    participant API as FastAPI API
+    participant DB as Database
+    participant Planner as Orchestrator
+    participant Agents as Specialist agents
+    participant Queue as Worker queue
+    participant Validator as Isolated validators
+    participant Files as Deliverables
+
+    User->>UI: Submit a goal
+    UI->>API: Create workflow for active workspace
+    API->>DB: Save workflow and dispatch intent
+    API->>Planner: Plan work from goal and agent roster
+    Planner->>DB: Save ordered plan
+    API-->>UI: Return workflow status and plan
+    UI-->>User: Show plan and approval step
+    User->>UI: Approve the plan
+    UI->>API: Approve workflow
+    API->>Queue: Dispatch approved workflow
+    Queue->>Agents: Run planned steps in order
+    loop Each planned agent step
+        Agents->>Agents: Use prior step context when configured
+        Agents->>DB: Save result, trace, and checkpoint
+    end
+    Agents->>Files: Package source or domain deliverables
+    opt Software project has a supported layout
+        Files->>Queue: Queue matching validation job
+        Queue->>Validator: Run supported checks in isolation
+        Validator->>DB: Save validation result
+        Validator->>Files: Retain validation report
+    end
+    UI->>API: Refresh workflow and artifact status
+    API-->>UI: Return outputs, progress, and download metadata
+    UI-->>User: Show results in workflow and Deliverables Center
+```
+
+The orchestrator chooses and orders specialist roles from the task description and available roster. Agents work step by step; configured context handoffs pass earlier results forward. Workflow state, traces, and checkpoints are persisted so the interface can show progress and results. For software tasks, Aether packages the generated source and queues matching supported checks; validation runs with fixed toolchains in isolated workers. The Deliverables Center exposes the resulting source archive, reports, and validation status for review and download.
+
 ## Quick start with Docker
 
 ### Requirements
