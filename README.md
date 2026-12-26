@@ -100,6 +100,30 @@ Open [http://localhost:5173](http://localhost:5173). Configure `backend/.env` be
 | Enterprise Admin | `/enterprise` | Manage workspaces, roles, governance, providers, and audit history |
 | Domain Suite | `/domains` | Use BI, process automation, security, HR, and the HubSpot contact tool |
 
+## Screenshots
+
+The screenshots below show the implemented dashboard areas:
+
+**Dashboard**
+
+![Aether Intelligence dashboard showing recent workflows](docs/images/dashboard.png)
+
+**Orchestration**
+
+![Orchestration workspace with workflow input and agent roster](docs/images/orchestration.png)
+
+**Deliverables Center**
+
+![Deliverables Center interface](docs/images/deliverables.png)
+
+**Knowledge Hub**
+
+![Knowledge Hub document ingestion and retrieval interface](docs/images/knowledge-hub.png)
+
+**Enterprise Admin Console**
+
+![Enterprise workspace and team administration interface](docs/images/enterprise-console.png)
+
 ## Verified demo
 
 The corrected Amazon-like shopping MVP is available as a [demo source archive](docs/Amazon-like-shopping-demo-verified.zip). Its buyer/seller flow and verification results are documented in [the generated app validation report](docs/generated-amazon-mvp-validation.md). The archive is a demo application produced through Aether; it does not connect to Amazon or process real payments or shipping.
@@ -137,4 +161,4 @@ The HubSpot integration tests mock provider requests and cover workspace authori
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Please include a clear reproduction or use case, avoid sharing credentials or real personal data, and run the relevant backend tests or frontend build before opening a pull request.
+Developers are welcome to try Aether, [report a bug or request an improvement](https://github.com/anjaneyulukampalla04-pixel/Emergent-Nexus-AI-/issues), and submit pull requests. Please include a clear reproduction or use case, avoid sharing credentials or real personal data, and run the relevant backend tests or frontend build before opening a pull request.
